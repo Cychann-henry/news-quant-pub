@@ -23,6 +23,8 @@ def test_news_crud_contract():
     assert any(item["name"] == "测试事件" for item in api.get("/api/events").get_json())
     assert api.put("/api/event", json={"name": "测试事件", "summary_md": "demo"}).status_code == 200
     assert api.delete("/api/event/测试事件").status_code == 200
+    news = api.get("/api/news/list?date=2026-08-28").get_json()
+    assert news and news[0]["likes"] >= 70
 
 
 def test_portfolio_and_backtest_contracts():
